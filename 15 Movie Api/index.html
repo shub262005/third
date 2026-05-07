@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Movie Search App</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #121212;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    input {
+      padding: 10px;
+      width: 60%;
+      border-radius: 5px;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      padding: 10px;
+      border: none;
+      background: #e50914;
+      color: white;
+      cursor: pointer;
+      border-radius: 5px;
+      margin-left: 5px;
+    }
+
+    .movies {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+    }
+
+    .card {
+      background: #1e1e1e;
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .error {
+      margin-top: 20px;
+      color: red;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Movie Search App</h2>
+
+  <input type="text" id="searchInput" placeholder="Enter movie name">
+  <button onclick="searchMovies()">Search</button>
+
+  <div class="movies" id="movies"></div>
+  <div class="error" id="error"></div>
+</div>
+
+<script>
+  const API_KEY = "db5ec829";
+
+  async function searchMovies() {
+    const query = document.getElementById("searchInput").value;
+
+    if (query === "") {
+      alert("Enter movie name");
+      return;
+    }
+
+    const url = `https://www.omdbapi.com/?s=${query}&apikey=${API_KEY}`;
+
+    try {
+      const res = await fetch(url);
+      const data = await res.json();
+
+      const moviesDiv = document.getElementById("movies");
+      const errorDiv = document.getElementById("error");
+
+      moviesDiv.innerHTML = "";
+      errorDiv.innerHTML = "";
+
+      if (data.Response === "False") {
+        errorDiv.innerHTML = "No movies found!";
+        return;
+      }
+
+      data.Search.forEach(movie => {
+        moviesDiv.innerHTML += `
+          <div class="card">
+            <img src="${movie.Poster !== "N/A" ? movie.Poster : "https://via.placeholder.com/150"}">
+            <h4>${movie.Title}</h4>
+            <p>${movie.Year}</p>
+            <p>${movie.Type}</p>
+          </div>
+        `;
+      });
+
+    } catch (error) {
+      document.getElementById("error").innerHTML = "Something went wrong!";
+    }
+  }
+</script>
+
+</body>
+</html>

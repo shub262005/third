@@ -1,0 +1,88 @@
+const blogPosts = [
+  {
+    id: 1,
+    title: "The Future of Web Development: What's Coming in 2026",
+    excerpt:
+      "Explore the cutting-edge technologies and frameworks that are reshaping how we build for the web. From AI-powered development tools to WebAssembly breakthroughs.",
+    author: "Sarah Chen",
+    avatar: "SC",
+    date: "May 5, 2026",
+    readTime: "8 min read",
+    category: "Web Dev",
+    image: "/images/post1.png",
+    tags: ["JavaScript", "WebAssembly", "AI"],
+    featured: true,
+  },
+  {
+    id: 2,
+    title: "Understanding Neural Networks: A Visual Guide",
+    excerpt:
+      "Deep dive into the architecture of neural networks with interactive visualizations. Learn how layers, neurons, and activation functions work together.",
+    author: "Marcus Johnson",
+    avatar: "MJ",
+    date: "May 3, 2026",
+    readTime: "12 min read",
+    category: "AI & ML",
+    image: "/images/post2.png",
+    tags: ["AI", "Machine Learning", "Deep Learning"],
+    featured: false,
+  },
+  {
+    id: 3,
+    title: "React 20: The Component Revolution Continues",
+    excerpt:
+      "React's latest release brings game-changing features for component composition. Server components, improved suspense, and the new compiler are here.",
+    author: "Emily Park",
+    avatar: "EP",
+    date: "Apr 28, 2026",
+    readTime: "6 min read",
+    category: "React",
+    image: "/images/post3.png",
+    tags: ["React", "JavaScript", "Frontend"],
+    featured: true,
+  },
+  {
+    id: 4,
+    title: "Cloud Architecture Patterns for Scale",
+    excerpt:
+      "Master the essential cloud architecture patterns used by top tech companies. From microservices to event-driven architectures and serverless computing.",
+    author: "David Kim",
+    avatar: "DK",
+    date: "Apr 22, 2026",
+    readTime: "10 min read",
+    category: "Cloud",
+    image: "/images/post4.png",
+    tags: ["Cloud", "AWS", "Architecture"],
+    featured: false,
+  },
+  {
+    id: 5,
+    title: "Cybersecurity in the Age of AI: Threats & Defenses",
+    excerpt:
+      "As AI evolves, so do cyber threats. Learn about the latest attack vectors and how AI-powered security systems are fighting back to protect digital assets.",
+    author: "Alex Rivera",
+    avatar: "AR",
+    date: "Apr 18, 2026",
+    readTime: "9 min read",
+    category: "Security",
+    image: "/images/post5.png",
+    tags: ["Security", "AI", "Privacy"],
+    featured: false,
+  },
+  {
+    id: 6,
+    title: "Building Beautiful Mobile Apps with React Native",
+    excerpt:
+      "A comprehensive guide to creating stunning cross-platform mobile applications. Design principles, performance tips, and real-world case studies included.",
+    author: "Priya Sharma",
+    avatar: "PS",
+    date: "Apr 12, 2026",
+    readTime: "7 min read",
+    category: "Mobile",
+    image: "/images/post6.png",
+    tags: ["React Native", "Mobile", "UI/UX"],
+    featured: false,
+  },
+];
+
+export default blogPosts;

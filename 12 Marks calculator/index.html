@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Marks Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 350px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      margin-bottom: 15px;
+    }
+
+    .subject {
+      margin: 10px 0;
+    }
+
+    input {
+      width: 70px;
+      padding: 5px;
+      margin: 5px;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin-top: 15px;
+      border: none;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Marks Calculator</h2>
+
+  <!-- Subject Inputs -->
+  <div class="subject">
+    Subject 1:
+    <input type="number" placeholder="Obtained" class="obt">
+    <input type="number" placeholder="Total" class="tot">
+  </div>
+
+  <div class="subject">
+    Subject 2:
+    <input type="number" placeholder="Obtained" class="obt">
+    <input type="number" placeholder="Total" class="tot">
+  </div>
+
+  <div class="subject">
+    Subject 3:
+    <input type="number" placeholder="Obtained" class="obt">
+    <input type="number" placeholder="Total" class="tot">
+  </div>
+
+  <div class="subject">
+    Subject 4:
+    <input type="number" placeholder="Obtained" class="obt">
+    <input type="number" placeholder="Total" class="tot">
+  </div>
+
+  <div class="subject">
+    Subject 5:
+    <input type="number" placeholder="Obtained" class="obt">
+    <input type="number" placeholder="Total" class="tot">
+  </div>
+
+  <button onclick="calculate()">Calculate</button>
+
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+  function calculate() {
+    const obtained = document.querySelectorAll(".obt");
+    const total = document.querySelectorAll(".tot");
+
+    let totalObtained = 0;
+    let totalMarks = 0;
+
+    for (let i = 0; i < obtained.length; i++) {
+      let obt = parseFloat(obtained[i].value) || 0;
+      let tot = parseFloat(total[i].value) || 0;
+
+      totalObtained += obt;
+      totalMarks += tot;
+    }
+
+    if (totalMarks === 0) {
+      document.getElementById("result").innerHTML = "Enter valid marks!";
+      return;
+    }
+
+    let percentage = (totalObtained / totalMarks) * 100;
+    let grade = "";
+
+    if (percentage >= 90) grade = "A+";
+    else if (percentage >= 75) grade = "A";
+    else if (percentage >= 60) grade = "B";
+    else if (percentage >= 50) grade = "C";
+    else grade = "Fail";
+
+    document.getElementById("result").innerHTML =
+      `Total: ${totalObtained} / ${totalMarks} <br>
+       Percentage: ${percentage.toFixed(2)}% <br>
+       Grade: ${grade}`;
+  }
+</script>
+
+</body>
+</html>

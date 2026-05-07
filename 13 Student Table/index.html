@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Student Record Table</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 500px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+            width: 120px;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin: 5px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .add-btn {
+            background: green;
+            color: white;
+        }
+
+        .edit-btn {
+            background: orange;
+            color: white;
+        }
+
+        .delete-btn {
+            background: red;
+            color: white;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Student Records</h2>
+
+        <!-- Input Fields -->
+        <input type="text" id="name" placeholder="Name">
+        <input type="number" id="age" placeholder="Age">
+        <input type="text" id="course" placeholder="Course">
+
+        <br>
+        <button class="add-btn" onclick="addOrUpdate()">Add Student</button>
+
+        <!-- Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Course</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+        </table>
+    </div>
+
+    <script>
+        let students = [];
+        let editIndex = -1;
+
+        function addOrUpdate() {
+            const name = document.getElementById("name").value;
+            const age = document.getElementById("age").value;
+            const course = document.getElementById("course").value;
+
+            if (name === "" || age === "" || course === "") {
+                alert("Please fill all fields");
+                return;
+            }
+
+            if (editIndex === -1) {
+                students.push({ name, age, course });
+            } else {
+                students[editIndex] = { name, age, course };
+                editIndex = -1;
+            }
+
+            clearInputs();
+            displayData();
+        }
+
+        function displayData() {
+            const tableBody = document.getElementById("tableBody");
+            tableBody.innerHTML = "";
+
+            students.forEach((student, index) => {
+                tableBody.innerHTML += `
+        <tr>
+          <td>${student.name}</td>
+          <td>${student.age}</td>
+          <td>${student.course}</td>
+          <td>
+            <button class="edit-btn" onclick="editStudent(${index})">Edit</button>
+            <button class="delete-btn" onclick="deleteStudent(${index})">Delete</button>
+          </td>
+        </tr>
+      `;
+            });
+        }
+
+        function editStudent(index) {
+            const student = students[index];
+            document.getElementById("name").value = student.name;
+            document.getElementById("age").value = student.age;
+            document.getElementById("course").value = student.course;
+
+            editIndex = index;
+        }
+
+        function deleteStudent(index) {
+            students.splice(index, 1);
+            displayData();
+        }
+
+        function clearInputs() {
+            document.getElementById("name").value = "";
+            document.getElementById("age").value = "";
+            document.getElementById("course").value = "";
+        }
+    </script>
+
+</body>
+
+</html>
